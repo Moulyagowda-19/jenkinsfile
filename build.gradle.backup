@@ -1,0 +1,36 @@
+vi build.gradle
+
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+sourceCompatibility = 17
+targetCompatibility = 17
+
+application {
+    mainClass = 'com.example.Main'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Use latest stable JUnit for testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.2'
+
+    // Example dependency: Gson for JSON parsing
+    implementation 'com.google.code.gson:gson:2.10'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
